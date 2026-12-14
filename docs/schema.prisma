@@ -1,0 +1,117 @@
+// Optional PostgreSQL / Prisma Reference Schema for CALCIFY AI
+// The default runtime ships with an embedded persistent store (server/store.ts)
+// so CALCIFY AI works immediately with zero external database setup.
+// You can point Prisma to this schema when deploying with a managed PostgreSQL instance.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  passwordHash    String
+  name            String
+  plan            String           @default("free")
+  preferences     Json
+  aiRequestsToday Int              @default(0)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  folders         Folder[]
+  savedSolutions  SavedSolution[]
+  history         HistoryEntry[]
+  practiceAttempts PracticeAttempt[]
+  examRecords     ExamRecord[]
+  formulaBookmarks FormulaBookmark[]
+}
+
+model Folder {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  color     String          @default("#6366f1")
+  createdAt DateTime        @default(now())
+  solutions SavedSolution[]
+
+  @@index([userId])
+}
+
+model SavedSolution {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId        String?
+  folder          Folder?  @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  title           String
+  subject         String
+  question        String
+  solutionJson    Json
+  notes           String   @default("")
+  bookmarked      Boolean  @default(false)
+  shareToken      String?  @unique
+  sharePermission String   @default("private")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+model HistoryEntry {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tool       String
+  subject    String
+  expression String
+  result     String
+  latex      String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model FormulaBookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  formulaId String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, formulaId])
+}
+
+model PracticeAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic       String
+  difficulty  String
+  score       Int
+  total       Int
+  accuracy    Float
+  durationSec Int
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model ExamRecord {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject     String
+  title       String
+  score       Float
+  maxMarks    Float
+  durationSec Int
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}

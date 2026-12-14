@@ -1,0 +1,6 @@
+{
+  "name": "CALCIFY AI",
+  "description": "The Intelligent Mathematics & Scientific Computing Platform combining a scientific calculator, AI step-by-step math solver, interactive graphing calculator, statistics lab, formula library, and exam preparation workspace.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

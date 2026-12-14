@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and mathematical workspace preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "plan": { "type": "string", "enum": ["free", "pro", "premium"] },
+        "angleMode": { "type": "string", "enum": ["DEG", "RAD"] },
+        "language": { "type": "string", "enum": ["English", "Hindi", "Hinglish"] },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "precision": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "plan", "angleMode", "language", "theme", "precision", "createdAt", "updatedAt"]
+    },
+    "CalculationRecord": {
+      "title": "CalculationRecord",
+      "description": "A deterministic calculation entry from the scientific calculator or specialized math tools.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "expression": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "result": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "tool": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "expression", "result", "category", "tool", "createdAt"]
+    },
+    "SavedSolution": {
+      "title": "SavedSolution",
+      "description": "A structured step-by-step AI or symbolic mathematics solution saved to the user's workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["Quick Answer", "Step-by-Step", "Learn Mode", "Exam Answer Mode"] },
+        "language": { "type": "string", "enum": ["English", "Hindi", "Hinglish"] },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "folderId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "isBookmarked": { "type": "boolean" },
+        "finalAnswer": { "type": "string", "maxLength": 2000 },
+        "solutionData": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "question", "topic", "subject", "mode", "language", "difficulty", "isBookmarked", "finalAnswer", "solutionData", "createdAt", "updatedAt"]
+    },
+    "WorkspaceFolder": {
+      "title": "WorkspaceFolder",
+      "description": "User folder for organizing saved mathematical solutions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "accent": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "accent", "createdAt"]
+    },
+    "FormulaBookmark": {
+      "title": "FormulaBookmark",
+      "description": "Bookmarked formula entry from the Formula Library.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "formulaId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "formulaName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "formulaId", "formulaName", "subject", "createdAt"]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Topic-wise mastery and quiz progress in the Learning Center.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 100 },
+        "masteryPercent": { "type": "integer" },
+        "completedLessons": { "type": "integer" },
+        "quizzesTaken": { "type": "integer" },
+        "averageScore": { "type": "number" },
+        "weakAreas": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "topicId", "subject", "masteryPercent", "completedLessons", "quizzesTaken", "averageScore", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "A recorded practice or timed exam simulation attempt.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 100 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["Practice", "Timed Exam"] },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "accuracy": { "type": "number" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "topic", "mode", "score", "totalQuestions", "accuracy", "durationSeconds", "createdAt"]
+    },
+    "SharedSolution": {
+      "title": "SharedSolution",
+      "description": "A shareable read-only snapshot of a mathematical solution with explicit visibility controls.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "finalAnswer": { "type": "string", "maxLength": 2000 },
+        "solutionData": { "type": "object" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "question", "topic", "finalAnswer", "solutionData", "isPublic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and workspace preferences strictly isolated to the owner."
+    },
+    "/users/{userId}/calculations/{calcId}": {
+      "schema": { "$ref": "#/entities/CalculationRecord" },
+      "description": "User's personal calculation history."
+    },
+    "/users/{userId}/solutions/{solutionId}": {
+      "schema": { "$ref": "#/entities/SavedSolution" },
+      "description": "User's saved step-by-step solutions."
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/WorkspaceFolder" },
+      "description": "User's custom folders for organizing solutions."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/FormulaBookmark" },
+      "description": "User's favorite formula bookmarks."
+    },
+    "/users/{userId}/progress/{topicId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "User's topic mastery progress."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "User's recorded practice and exam attempts."
+    },
+    "/sharedSolutions/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedSolution" },
+      "description": "Shareable read-only solution snapshots accessed strictly by share ID."
+    }
+  }
+}
